@@ -10,8 +10,8 @@
 # See /LICENSE for more information.
 #
 
-# Modify default IP
-sed -i 's/192.168.1.1/192.168.100.1/g' package/base-files/files/bin/config_generate
+# Modify default IP (match current router LAN address)
+sed -i 's/192.168.1.1/192.168.100.100/g' package/base-files/files/bin/config_generate
 
 # Modify default theme
 #sed -i 's/luci-theme-bootstrap/luci-theme-argon/g' feeds/luci/collections/luci/Makefile
@@ -19,5 +19,7 @@ sed -i 's/192.168.1.1/192.168.100.1/g' package/base-files/files/bin/config_gener
 # Modify hostname
 sed -i 's/LEDE/OpenWrt/g' package/base-files/files/bin/config_generate
 
-# rm -rf feeds/packages/lang/golang
-# git clone https://github.com/sbwml/packages_lang_golang -b 24.x feeds/packages/lang/golang
+# Fix smpackage luci-app-subconverter install path (expects package dir under TOPDIR)
+if [ -f feeds/smpackage/luci-app-subconverter/Makefile ]; then
+	sed -i 's|\$(TOPDIR)/package/\$(PKG_NAME)/\*|\$(CURDIR)/*|' feeds/smpackage/luci-app-subconverter/Makefile
+fi
